@@ -166,6 +166,79 @@ footer{text-align:center;color:#8A7F92;font-size:13px;padding:20px}
  .smartbar .smartcta{margin-left:0}
 }
 
+/* ===== Panel chi tiết kiểu bản cũ (ảnh chi tiết 215621 / 215634) ===== */
+.compsmall{margin-left:auto;font-size:11.5px;font-weight:700;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.bigdet{margin-top:10px}
+.bigdet>summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:800;color:var(--pink);font-size:13.5px;list-style:none}
+.bigdet>summary::-webkit-details-marker{display:none}
+.bigdet>summary .chev{transition:.2s}.bigdet[open]>summary .chev{transform:rotate(180deg)}
+.detpanel{margin-top:10px;background:#FFFBFE;border:1px solid var(--line2);border-radius:16px;padding:14px}
+.det-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.comppill{background:#D1FAE5;color:#065F46;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800}
+.reviewbtn{background:#fff;border:1px solid #F5C6DD;color:var(--pink);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+.reviewbtn:hover{background:var(--soft)}
+.detgroup{color:var(--pink2);font-size:12.5px;font-weight:700;margin:12px 0 8px}
+.dailytog{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;background:#fff;border:1px solid var(--line2);border-radius:14px;padding:10px 12px;cursor:pointer}
+.switch{position:relative;display:inline-block;width:46px;height:26px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer}
+.switch i{position:absolute;inset:0;background:#E8D9E4;border-radius:999px;transition:.2s;pointer-events:none}
+.switch i:after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:.2s}
+.switch input:checked + i{background:linear-gradient(135deg,#EC4899,#BE185D)}
+.switch input:checked + i:after{left:23px}
+.segrow{display:flex;gap:0;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:3px;margin-top:10px}
+.segrow button{flex:1;border:0;background:transparent;padding:8px 4px;border-radius:999px;font-weight:700;font-size:13.5px;color:#9A8CA0;cursor:pointer}
+.segrow button.on{background:linear-gradient(135deg,#EC4899,#BE185D);color:#fff}
+.pausednote{font-size:12.5px;color:#92400E;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:8px 11px;margin:8px 0 0}
+.pricerow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.plabel{font-size:12px;font-weight:700;color:#7A7182}
+.priceinp{width:132px;padding:8px 11px;border:1px solid var(--line2);border-radius:12px;outline:none;font-weight:700}
+.priceinp:focus{border-color:var(--pink2)}
+.pval{color:var(--pink2);font-weight:800;font-family:var(--display)}
+.stockrow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.stockrow .bottle{background:var(--soft);border:1px solid var(--line2);border-radius:14px;width:44px;height:44px;display:grid;place-items:center;font-size:21px;flex:none}
+.stockmain{flex:1}
+.stocknum{display:flex;justify-content:space-between;align-items:baseline}
+.stocknum b{color:var(--pink2);font-size:19px;font-family:var(--display)}
+.stocknum span{color:#D97706;font-size:12.5px;font-weight:700}
+.stockbar{height:9px;background:#F3E4EC;border-radius:99px;overflow:hidden;margin-top:5px}
+.stockbar i{display:block;height:100%;background:linear-gradient(90deg,#FBBF24,#F59E0B);border-radius:99px}
+.detbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:flex-start}
+.softbtn{background:var(--soft);border:1px solid #F5C6DD;color:var(--pink);border-radius:12px;padding:9px 14px;font-weight:800;font-size:13.5px;cursor:pointer}
+.softbtn:hover{background:#FCE0EE}
+.softbtn.big{flex:1}
+.quickdet{position:relative}
+.quickdet summary{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13.5px;color:#5B5266;cursor:pointer;list-style:none}
+.quickdet summary::-webkit-details-marker{display:none}
+.quickmenu{position:absolute;right:0;top:44px;z-index:5;background:#fff;border:1px solid var(--line2);border-radius:14px;box-shadow:0 12px 30px rgba(31,27,36,.14);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:130px}
+.quickmenu button{background:none;border:0;text-align:left;padding:8px 11px;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
+.quickmenu button:hover{background:var(--soft)}
+.detlabel{display:block;font-size:12.5px;font-weight:800;color:#3E3644;margin:14px 0 6px}
+.detsel{width:100%;padding:10px 12px;border-radius:14px;border:1px solid;font-size:13.5px;font-weight:600;outline:none;cursor:pointer}
+.detsel.rem{background:#FFFBEB;border-color:#FDE68A;color:#92400E}
+.detsel.buy{background:#FFF7ED;border-color:#FED7AA;color:#9A3412}
+.detsel.intent{background:#FDF2F8;border-color:#FBCFE8;color:var(--pink)}
+.detsel.reply{background:#fff;border-color:var(--line);color:#5B5266;font-weight:500}
+.detinput{width:100%;padding:10px 12px;border-radius:14px;border:1px solid #F5C6DD;background:#FFFBFE;font-size:13.5px;outline:none;margin-top:8px}
+.detinput:focus{border-color:var(--pink2)}
+.checkboxx{margin-top:14px;background:#EFF9FF;border:1.5px dashed #7DD3FC;border-radius:18px;padding:13px}
+.checkboxx>b{color:#0369A1;font-size:12.5px;letter-spacing:.02em}
+.agreechk{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin:10px 0;cursor:pointer}
+.agreechk input{width:18px;height:18px;accent-color:var(--pink2)}
+.replypills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.replypills button{background:#fff;border:1px solid #F5C6DD;color:var(--pink);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+.replypills button.on{background:var(--pink2);color:#fff;border-color:transparent}
+.detbigbtns{display:flex;gap:8px;margin-top:14px}
+.bigbtn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-weight:800;font-size:13.5px;cursor:pointer;color:var(--ink);flex:1}
+.bigbtn:hover{border-color:#F2C3D7;background:var(--soft)}
+.ingdet{margin-top:14px}
+.ingdet summary{cursor:pointer;font-weight:700;color:#5B5266;font-size:13.5px;list-style:none}
+.ingdet summary::-webkit-details-marker{display:none}
+.ingdet p{font-size:13.5px;line-height:1.65;color:#4B4453}
+.ingdet p b{color:var(--pink)}
+.detactions{display:flex;gap:14px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line2)}
+.detactions button{background:none;border:0;cursor:pointer;font-weight:700;font-size:12.5px;padding:4px 2px}
+.actedit{color:#D97706}.actimg{color:#059669}.actdel{color:#DC2626}
+
 </style>
 </head>
 <body>
@@ -180,7 +253,7 @@ footer{text-align:center;color:#8A7F92;font-size:13px;padding:20px}
 <button type="button" data-nav="skin" onclick="oldNavTo(this,'skin')"><span class="nic">🔬</span><span>Khám da</span></button>
 </nav>
 <div class="headright">
-<button type="button" class="cartpill" title="Sản phẩm cần mua lại" onclick="showMainView();setTimeout(()=>document.getElementById('inventoryCard')?.scrollIntoView({behavior:'smooth'}),60)">🛍️ <b id="cartCount">0</b></button>
+<button type="button" class="cartpill" title="Giỏ hàng của Quyên" onclick="showCart()">🛍️ <b id="cartCount">0</b></button>
 <button type="button" class="addbtn" onclick="showMainView();setTimeout(()=>{document.getElementById('routine')?.scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('search')?.focus(),350)},60)">＋ Thêm món</button>
 </div>
 </div>
@@ -331,7 +404,8 @@ const CONCERNS={all:'✨ Tất cả',dark:'🎯 Thâm nám',pore:'🕳️ Lỗ c
 let slot='all',concern='all';
 let store=JSON.parse(localStorage.getItem('quyen_smart_v1')||'{}');
 store.checks=store.checks||{};store.stock=store.stock||{};store.streak=store.streak||0;store.lastDone=store.lastDone||'';
-store.favs=store.favs||{};store.hidden=store.hidden||{};store.imgs=store.imgs||{};
+store.favs=store.favs||{};store.hidden=store.hidden||{};store.imgs=store.imgs||{};store.det=store.det||{};store.cart=store.cart||{};store.slots=store.slots||{};store.prices=store.prices||{};
+PRODUCTS.forEach(p=>{if(store.slots[p.id])p.slot=store.slots[p.id]});
 if(Array.isArray(store.order)&&store.order.length===PRODUCTS.length){PRODUCTS.sort((a,b)=>store.order.indexOf(a.id)-store.order.indexOf(b.id))}
 function save(){localStorage.setItem('quyen_smart_v1',JSON.stringify(store));if(typeof queueCloudSync==='function')queueCloudSync()}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3400)}
@@ -364,6 +438,28 @@ function completeRoutine(){
 /* --- Products --- */
 function setSlot(el){slot=el.dataset.slot;document.querySelectorAll('#slotChips .chip').forEach(c=>c.classList.toggle('on',c===el));renderProducts()}
 const STEP_ACCENT={B1:'#34D399',B2:'#2DD4BF',B3:'#F472B6',B4:'#FBBF24',B5:'#A78BFA',B6:'#818CF8'};
+const PRICE0={1:375000,2:310000,3:0,4:119000,5:0,6:0};
+const GROUP0={1:'Làm sạch',2:'Serum cấp ẩm',3:'Serum sáng da',4:'Chống nắng',5:'Đặc trị lỗ chân lông',6:'Tẩy tế bào chết'};
+const REM_OPTS=['🥳 Còn đầy ắp lun á','🧋 Xài được nửa chai gòi','🥺 Sắp cạn đáy gòi anh ơi','🆘 Cạn đáy gòi anh ơi'];
+const BUY_OPTS=['💚 VẪN CÒN NHIỀU LÉM NÊN CHƯA TỐN TIỀN ANH ÂU HEHE!!','⚠️ SẮP CẠN GÒI Ó CHUẨN BỊ DẪN CỤC ZÀNG ĐI HASAKI Ó NHA','💝 Hết chai nì anh dẫn em đi thử loại mới nha','🛒 Đang chờ anh duyệt mua'];
+const INTENT_OPTS=['💖 Em muốn mua lại cái nì','💝 Hết chai nì anh dẫn em đi thử loại mới nha','📌 Lưu ý để dành mua sau','🎀 Mua tặng em đi anh'];
+const REPLY_OPTS=['Duyệt liền cho đợ 🛵','Chờ lương về nha 💸','Đẹp xíu, duyệt luôn 🎀','Để đó anh xem đã nha 😌'];
+window.__openDet=window.__openDet||null;
+function detOf(p){const d=Object.assign({},store.det[p.id]||{});const st=store.stock[p.id]??100;if(!d.rem)d.rem=st<20?REM_OPTS[2]:(st<60?REM_OPTS[1]:REM_OPTS[0]);if(!d.buy)d.buy=st<20?BUY_OPTS[1]:(st<60?BUY_OPTS[2]:BUY_OPTS[0]);if(d.daily===undefined)d.daily=true;if(!d.intent)d.intent=INTENT_OPTS[0];return d;}
+function updDet(id,f,v){store.det[id]=store.det[id]||{};store.det[id][f]=v;save();}
+function updDetRerender(id,f,v){updDet(id,f,v);renderProducts();}
+function fmtMoney(n){return n?Number(n).toLocaleString('vi-VN')+' VNĐ':'Chưa có giá'}
+function priceOf(p){return store.prices[p.id]??PRICE0[p.id]??0}
+function setPrice(id,v){const n=parseInt(String(v).replace(/[^\d]/g,''))||0;store.prices[id]=n;save();renderProducts();}
+function completeness(p,d){let full=0;if(priceOf(p)>0)full++;if(d.rem)full++;if(d.buy)full++;if(d.intent)full++;if((d.note||'').trim())full++;if(d.agree||d.reply||(d.replyNote||'').trim())full++;if(p.ingredients.length&&p.guide)full++;return Math.round(full/7*100);}
+function reviewInfo(id){const p=PRODUCTS.find(x=>x.id===id),d=detOf(p),m=[];if(!priceOf(p))m.push('giá');if(!(d.note||'').trim())m.push('ghi chú của Quyên');if(!d.reply&&!(d.replyNote||'').trim())m.push('phản hồi của anh Triệu');window.__openDet=id;renderProducts();setTimeout(()=>document.getElementById('det-'+id)?.scrollIntoView({behavior:'smooth',block:'center'}),80);toast(m.length?('🔍 '+p.step+' còn thiếu: '+m.join(', ')):'✅ '+p.step+' đủ thông tin rồi nè!');}
+function setProdSlot(id,v){const p=PRODUCTS.find(x=>x.id===id);p.slot=v;store.slots[id]=v;save();document.getElementById('summaryTable').innerHTML=PRODUCTS.map(x=>`<tr><td><b>${x.step}</b> ${x.icon}</td><td>${x.name}</td><td>${slotLabel(x.slot)}</td><td>${x.ingredients.join(', ')}</td><td><b style="color:var(--pink)">${x.pct}%</b></td></tr>`).join('');renderProducts();renderChecklist();renderWeek();toast('Đã đặt '+p.step+' dùng: '+(v==='both'?'Cả 2 buổi':v==='am'?'☀️ Sáng':'🌙 Tối'));}
+function cartTotal(){return Object.values(store.cart||{}).reduce((a,b)=>a+(+b||0),0)}
+function updateCart(){const cc=document.getElementById('cartCount');if(cc)cc.textContent=cartTotal();}
+function addCart(id){store.cart[id]=(store.cart[id]||0)+1;save();updateCart();toast('🛍️ Đã thêm '+PRODUCTS.find(p=>p.id===id).step+' vào giỏ (giỏ: '+cartTotal()+' món)');}
+function showCart(){const items=Object.entries(store.cart||{}).filter(([,v])=>v>0);if(!items.length){toast('Giỏ đang trống — bấm Thêm giỏ ở từng sản phẩm nhé 🛍️');return;}toast('🛍️ Giỏ hàng: '+items.map(([id,n])=>{const p=PRODUCTS.find(x=>x.id==id);return (p?p.step+' ×'+n:'?')}).join(' • '));}
+function fill100(id){store.stock[id]=100;save();renderInventory();renderProducts();toast('⟳ Đã làm đầy 100% '+PRODUCTS.find(p=>p.id===id).step);}
+function quickSet(id,v){store.stock[id]=v;save();renderInventory();renderProducts();toast('Đã chỉnh '+PRODUCTS.find(p=>p.id===id).step+' còn '+v+'%');}
 function slotPills(p){
  const am=p.slot==='both'||p.slot==='am', pm=p.slot==='both'||p.slot==='pm';
  return `<span class="slotpills"><button type="button" class="slotpill ${am?'on am':''}" onclick="setSlotBy('${p.id}','am')">☀️ Sáng${am?' ✓':''}</button><button type="button" class="slotpill ${pm?'on pm':''}" onclick="setSlotBy('${p.id}','pm')">🌙 Tối${pm?' ✓':''}</button></span>`;
@@ -423,6 +519,7 @@ function renderProducts(){
   const img=store.imgs[p.id]||p.img||'';
   const done=!!(store.checks[key]&&store.checks[key][p.id]&&(p.slot==='both'||p.slot===mode));
   const pctCls=p.pct>=90?'good':(p.pct>=80?'ok':'low');
+  const d=detOf(p),stock=store.stock[p.id]??100,daysLeft=Math.round(p.daysPerFull*stock/100),comp=completeness(p,d);
   return `<article class="prod ${done?'doneToday':''}" style="--acc:${acc}">
  <div class="prod-top">
   <span class="stepbadge" title="Bước ${p.step}">${p.step}</span>
@@ -440,10 +537,36 @@ function renderProducts(){
  <div class="prod-body">
   <h3>${p.name}</h3><p class="func">${p.func}</p>
   <div class="scorebox">
-   <div class="scorerow"><span class="pctpill ${pctCls}">${p.pct}% hợp da</span><span class="muted">${p.ingredients.length} hoạt chất</span></div>
+   <div class="scorerow"><span class="pctpill ${pctCls}">${p.pct}% hợp da</span><span class="muted">${p.ingredients.length} hoạt chất</span><span class="compsmall">🛡️ ${comp}% đủ tin</span></div>
    <div class="bar"><i class="${pctCls}" style="width:${p.pct}%"></i></div>
    <div class="tags">${p.ingredients.map(i=>`<span class="tag">${i}</span>`).join('')}</div>
-   <details><summary><span>Chi tiết</span><span class="chev">▾</span></summary><p><b>HDSD:</b> ${p.guide}</p></details>
+   <details class="bigdet" id="det-${p.id}" ${window.__openDet===p.id?'open':''} ontoggle="window.__openDet=this.open?${p.id}:null"><summary><span>Chi tiết</span><span class="chev">▾</span></summary>
+   <div class="detpanel">
+    <div class="det-head"><span class="comppill">🛡️ Độ đầy đủ thông tin: ${comp}%</span><button type="button" class="reviewbtn" onclick="reviewInfo(${p.id})">↻ Rà soát lại thông tin</button></div>
+    <p class="detgroup">${GROUP0[p.id]||''}</p>
+    <label class="dailytog"><span class="switch"><input type="checkbox" ${d.daily?'checked':''} onchange="updDetRerender(${p.id},'daily',this.checked)"><i></i></span> Dùng hàng ngày</label>
+    <div class="segrow">${[['am','Sáng'],['pm','Tối'],['both','Cả 2']].map(([v,l])=>`<button type="button" class="${p.slot===v?'on':''}" onclick="setProdSlot(${p.id},'${v}')">${l}</button>`).join('')}</div>
+    ${d.daily?'':`<p class="pausednote">⏸️ ${p.step} đang tạm ngưng dùng hàng ngày</p>`}
+    <div class="pricerow"><span class="plabel">Giá mua</span><input class="priceinp" type="text" inputmode="numeric" value="${priceOf(p)||''}" placeholder="Nhập giá VNĐ…" onchange="setPrice(${p.id},this.value)"><span class="pval">${fmtMoney(priceOf(p))}</span></div>
+    <div class="stockrow"><span class="bottle">🧴</span><div class="stockmain"><div class="stocknum"><b>${stock}%</b><span>• ~${daysLeft} ngày</span></div><div class="stockbar"><i style="width:${stock}%"></i></div></div></div>
+    <div class="detbtns"><button type="button" class="softbtn" onclick="addCart(${p.id})">🛍️ Thêm giỏ</button><button type="button" class="softbtn" onclick="fill100(${p.id})">⟳ ${stock}%</button><details class="quickdet"><summary>☰ Chỉnh nhanh ▾</summary><div class="quickmenu">${[20,50,80,100].map(v=>`<button type="button" onclick="quickSet(${p.id},${v})">Còn ${v}%</button>`).join('')}</div></details></div>
+    <label class="detlabel">Lượng còn lại (ước chừng)</label>
+    <select class="detsel rem" onchange="updDet(${p.id},'rem',this.value)">${REM_OPTS.map(o=>`<option ${o===d.rem?'selected':''}>${o}</option>`).join('')}</select>
+    <label class="detlabel">Trạng thái cần mua</label>
+    <select class="detsel buy" onchange="updDet(${p.id},'buy',this.value)">${BUY_OPTS.map(o=>`<option ${o===d.buy?'selected':''}>${o}</option>`).join('')}</select>
+    <label class="detlabel">Lời nhắn & mong muốn của em</label>
+    <select class="detsel intent" onchange="updDet(${p.id},'intent',this.value)">${INTENT_OPTS.map(o=>`<option ${o===d.intent?'selected':''}>${o}</option>`).join('')}</select>
+    <input class="detinput" type="text" value="${(d.note||'').replace(/"/g,'&quot;')}" placeholder="Ghi chú thêm của công chúa Quyên gửi anh Triệu" onchange="updDet(${p.id},'note',this.value)">
+    <div class="checkboxx"><b>CHECK THÔNG TIN (Phản hồi của anh Triệu)</b>
+     <label class="agreechk"><input type="checkbox" ${d.agree?'checked':''} onchange="updDet(${p.id},'agree',this.checked)"> Đồng ý mua</label>
+     <div class="replypills">${REPLY_OPTS.map(o=>`<button type="button" class="${d.reply===o?'on':''}" onclick="updDet(${p.id},'reply','${o.replace(/'/g,"\\'")}');renderProducts()">${o}</button>`).join('')}</div>
+     <select class="detsel reply" onchange="updDet(${p.id},'reply',this.value)"><option value="">– Bấm chọn câu trả lời cho em nè –</option>${REPLY_OPTS.map(o=>`<option ${o===d.reply?'selected':''}>${o}</option>`).join('')}</select>
+     <input class="detinput" type="text" value="${(d.replyNote||'').replace(/"/g,'&quot;')}" placeholder="Lời nhắn / ghi chú ngắn của anh Triệu..." onchange="updDet(${p.id},'replyNote',this.value)">
+    </div>
+    <div class="detbigbtns"><button type="button" class="softbtn big" onclick="addCart(${p.id})">🛍️ Thêm vào giỏ hàng</button><button type="button" class="bigbtn" onclick="fill100(${p.id})">⟳ Làm đầy 100%</button></div>
+    <details class="ingdet"><summary>▾ Xem thành phần & chi tiết</summary><div class="tags">${p.ingredients.map(i=>`<span class="tag">${i}</span>`).join('')}</div><p><b>HDSD:</b> ${p.guide}</p><p class="muted">Độ hợp da: <b>${p.pct}%</b></p></details>
+    <div class="detactions"><button type="button" class="actedit" onclick="reviewInfo(${p.id})">✏️ Sửa</button><button type="button" class="actimg" onclick="pickImage(${p.id})">🖼️ Ảnh</button><button type="button" class="actdel" onclick="hideProd(${p.id})">🗑️ Xóa</button></div>
+   </div></details>
   </div>
  </div></article>`}).join('');
 }
@@ -503,7 +626,7 @@ function renderInventory(){
  const low=PRODUCTS.filter(p=>(store.stock[p.id]??100)<20).map(p=>p.name.split('(')[0]);
  const box=document.getElementById('lowStock');
  if(low.length){box.hidden=false;box.innerHTML='<b>🛒 Cần mua lại sớm:</b><br>'+low.join('<br>')}else box.hidden=true;
- const cc=document.getElementById('cartCount'); if(cc)cc.textContent=low.length;
+ updateCart();
 }
 function setStock(id,v){store.stock[id]=+v;save();renderInventory()}
 
