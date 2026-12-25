@@ -70,21 +70,20 @@ footer{text-align:center;color:#8A7F92;font-size:13px;padding:20px}
 <body>
 <header class="topbar"><div class="topin">
 <div class="brand">Quyen's - Slay Your Skin ✨<small>Tự tin tỏa sáng với làn da khỏe đẹp</small></div>
-<nav class="nav"><a href="#today" onclick="showMainView()">Hôm nay</a><a href="#routine" onclick="showMainView()">Chu trình</a><a href="#calendar" onclick="showMainView()">Lịch hoạt chất</a><a href="#" onclick="showSkinView();setTimeout(()=>document.getElementById('quiz').scrollIntoView(),60);return false">🔬 Khám da AI</a><a href="#" onclick="showSkinView();setTimeout(()=>document.getElementById('photoAI').scrollIntoView(),60);return false">📸 Phân tích ảnh</a><a href="#" onclick="showSkinView();setTimeout(()=>document.getElementById('coach').scrollIntoView(),60);return false">Trợ lý thông minh</a></nav>
+<nav class="nav"><a href="#today" data-view="main" class="on" onclick="showMainView()">Hôm nay</a><a href="#routine" data-view="main" onclick="showMainView()">Chu trình</a><a href="#calendar" data-view="main" onclick="showMainView()">Lịch hoạt chất</a><a href="#" data-view="skin" onclick="showSkinView();setTimeout(()=>document.getElementById('quiz').scrollIntoView(),60);return false">Khám da AI</a><a href="#" data-view="skin" onclick="showSkinView();setTimeout(()=>document.getElementById('photoAI').scrollIntoView(),60);return false">📸 Phân tích ảnh</a><a href="#" data-view="skin" onclick="showSkinView();setTimeout(()=>document.getElementById('coach').scrollIntoView(),60);return false">Trợ lý thông minh</a></nav>
 <button class="cta" onclick="showSkinView();setTimeout(()=>document.getElementById('coach').scrollIntoView(),60)">✨ Hỏi AI</button>
 </div></header>
 
 <main class="wrap">
-<div class="syncbar" id="syncBar"><span class="dot" id="syncDot"></span><div style="flex:1;min-width:220px"><b id="syncWho">🐣 Công chúa Mango</b><br><span class="muted" id="syncStatus">💾 Dữ liệu lưu trên trình duyệt này.</span></div><span id="presenceText" class="muted"></span><span style="display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center"><button type="button" class="btn primary" id="btnWhoQuyen" onclick="chooseProfile('builekimquyen1973@gmail.com')">🐣 Quyên</button><button type="button" class="btn" id="btnWhoTrieu" onclick="chooseProfile('tranminhtrieuu@gmail.com')">👑 Triệu</button><button class="btn primary" id="btnCloudUpdate" onclick="pushUpdate(true)">💾 Lưu trên máy này</button></span></div>
+<div class="syncbar" id="syncBar"><span class="dot" id="syncDot"></span><div style="flex:1;min-width:220px"><b id="syncWho">🐣 <b>Công chúa Mango:</b> Công chúa Quyên Mango <span class="muted">(builekimquyen1973@gmail.com)</span></b><br><span class="muted" id="syncStatus">💾 Dữ liệu lưu trên trình duyệt này.</span></div><span id="presenceText" class="muted"></span><span style="display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center"><button type="button" class="btn primary" id="btnWhoQuyen" onclick="chooseProfile('builekimquyen1973@gmail.com')">🐣 Quyên</button><button type="button" class="btn" id="btnWhoTrieu" onclick="chooseProfile('tranminhtrieuu@gmail.com')">👑 Triệu</button><button class="btn primary" id="btnCloudUpdate" onclick="pushUpdate(true)">💾 Lưu trên máy này</button></span></div>
 <section class="hero">
-<div class="badge">🐣 Phiên bản 2 NGƯỜI DÙNG ✨</div>
+<div class="badge">🐣 Phiên bản 2 NGƯỜI DÙNG — Đồng bộ thời gian thực ☁️✨</div>
 <div class="avatar">👑</div>
 <h1>🐣 CHU TRÌNH SKINCARE HÀNG NGÀY CỦA CÔNG CHÚA QUYÊN MANGO 🐣</h1>
 <p class="sub">Sắp xếp các bước dưỡng da sáng – tối khoa học và lịch dùng hoạt chất chuẩn từng ngày 🥰</p>
 <div class="badges"><span class="badge" id="todayBadge">☀️ Buổi sáng</span><span class="badge" id="dateBadge"></span><span class="badge">🔥 Streak: <b id="streak">0</b> ngày</span><span class="badge">🧴 6 sản phẩm đang dùng</span></div>
 </section>
 
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0" id="viewTabs"><button type="button" class="btn primary" id="tabMainBtn" onclick="showMainView()">🏠 Routine &amp; Sản phẩm</button><button type="button" class="btn" id="tabSkinBtn" onclick="showSkinView()">🔬 Khám da</button></div>
 <div id="mainView">
 <!-- SMART DASHBOARD -->
 <section class="grid" id="today">
@@ -126,14 +125,14 @@ footer{text-align:center;color:#8A7F92;font-size:13px;padding:20px}
 <div class="grid">
 <!-- QUIZ -->
 <!-- INVENTORY -->
-<section class="card c6"><h2>🧴 Tủ đồ thông minh — mức còn lại</h2><p class="muted">Kéo slider % còn lại. Dưới 20% hệ thống tự đưa vào danh sách “cần mua lại”, kèm ước tính số ngày dùng được.</p><div id="inventory"></div>
+<section class="card c12"><h2>🧴 Tủ đồ thông minh — mức còn lại</h2><p class="muted">Kéo slider % còn lại. Dưới 20% hệ thống tự đưa vào danh sách “cần mua lại”, kèm ước tính số ngày dùng được.</p><div id="inventory"></div>
 <div class="warnbox yellow" id="lowStock" hidden></div></section>
 </div>
 
 </div>
 <div id="skinView" hidden>
 <div class="grid">
-<section class="card c6 quiz" id="quiz"><h2>🔬 Khám da nhanh 30 giây</h2><p class="muted">Chọn tình trạng da hiện tại — hệ thống chấm điểm ưu tiên và cá nhân hóa thứ tự routine.</p>
+<section class="card c12 quiz" id="quiz"><h2>🔬 Khám da nhanh 30 giây</h2><p class="muted">Chọn tình trạng da hiện tại — hệ thống chấm điểm ưu tiên và cá nhân hóa thứ tự routine.</p>
 <p><b>1. Da bạn đang thế nào?</b></p>
 <label><input type="radio" name="q1" value="dry"> Khô, căng, dễ bong tróc</label>
 <label><input type="radio" name="q1" value="oily"> Dầu, bóng vùng chữ T</label>
@@ -444,7 +443,7 @@ function enterLocalMode(email,silent){
  const prof=ALLOWED_ACCOUNTS[addr];
  meProfile={email:addr,name:prof.name,icon:prof.icon,role:prof.role};localMode=true;cloudUser=null;
  try{localStorage.setItem('quyen_local_profile',addr)}catch(e){}
- const who=document.getElementById('syncWho');if(who)who.innerHTML=prof.icon+' <b>'+prof.role+'</b>';
+ const who=document.getElementById('syncWho');if(who)who.innerHTML=prof.icon+' <b>'+prof.role+':</b> '+prof.name+' <span class="muted">('+addr+')</span>';
  const bq=document.getElementById('btnWhoQuyen'),bt=document.getElementById('btnWhoTrieu');
  if(bq)bq.classList.toggle('primary',addr==='builekimquyen1973@gmail.com');
  if(bt)bt.classList.toggle('primary',addr==='tranminhtrieuu@gmail.com');
@@ -455,12 +454,12 @@ function enterLocalMode(email,silent){
 function showMainView(){
  const m=document.getElementById('mainView'),k=document.getElementById('skinView');
  if(m)m.hidden=false;if(k)k.hidden=true;
- document.getElementById('tabMainBtn')?.classList.add('primary');document.getElementById('tabSkinBtn')?.classList.remove('primary');
+ document.querySelectorAll('.nav a[data-view]').forEach(a=>a.classList.toggle('on',a.dataset.view==='main'&&a.getAttribute('href')==='#today'));
 }
 function showSkinView(){
  const m=document.getElementById('mainView'),k=document.getElementById('skinView');
  if(m)m.hidden=true;if(k)k.hidden=false;
- document.getElementById('tabSkinBtn')?.classList.add('primary');document.getElementById('tabMainBtn')?.classList.remove('primary');
+ document.querySelectorAll('.nav a[data-view]').forEach(a=>a.classList.toggle('on',a.dataset.view==='skin'&&a.textContent.includes('Khám da')));
  window.scrollTo({top:0,behavior:'smooth'});
 }
 function initDirectOpen(){
