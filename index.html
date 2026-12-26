@@ -554,7 +554,7 @@ function bottleSVG(pct){
   var liquidH=Math.round(26*h/100);
   var y=32-liquidH;
   var col=bottleColor(h);
-  return '<svg width="22" height="38" viewBox="0 0 24 40" aria-hidden="true" style="flex:none">'
+  return '<svg width="16" height="26" viewBox="0 0 24 40" aria-hidden="true" style="flex:none;display:block">'
     +'<rect x="9" y="2" width="6" height="4" rx="1" fill="#9d174d"/>'
     +'<rect x="8" y="6" width="8" height="3" fill="#f5c6da"/>'
     +'<rect x="5" y="9" width="14" height="25" rx="3" fill="none" stroke="#9d174d" stroke-width="1.6"/>'
@@ -576,11 +576,15 @@ function ensureBottles(){
     if(!inDetail) continue;
     wrap.setAttribute("data-qp-bottle","1");
     var holder=document.createElement("span");
-    holder.style.cssText="display:inline-flex;align-items:center;margin-right:8px";
+    holder.style.cssText="display:inline-flex;align-items:center;margin-right:8px;height:28px;flex:none";
     holder.innerHTML=bottleSVG(inp.value);
     var pctNow=inp.value;
     holder.setAttribute("data-qp-pct",String(pctNow));
-    if(wrap.parentNode) wrap.parentNode.insertBefore(holder,wrap);
+    wrap.insertBefore(holder,wrap.firstChild);
+    for(var ti=0;ti<wrap.children.length;ti++){
+      var tch=wrap.children[ti];
+      if(tch.className&&tch.className.toString().indexOf("absolute")>=0&&tch.className.toString().indexOf("rounded-full")>=0&&tch.tagName==="DIV"){ tch.style.left="30px"; }
+    }
   }
 }
 var qpOcrPromise=null;
@@ -701,15 +705,24 @@ function ensureExpandButtons(){
     if(b.parentNode) b.parentNode.insertBefore(nb,b.nextSibling);
   }
 }
+function ensureScanSampleHidden(){
+  var btns=document.querySelectorAll("button");
+  for(var i=0;i<btns.length;i++){
+    if((btns[i].innerText||"").indexOf("Thử quét nhanh mẫu")>=0){
+      btns[i].style.display="none";
+    }
+  }
+}
 ensureButton();
 ensurePrioritySection();
 ensureBottles();
 ensureCardTabs();
 ensureExpandButtons();
+ensureScanSampleHidden();
 ensureBottles();
 var obs=null;
 try{
-  obs=new MutationObserver(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); });
+  obs=new MutationObserver(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanSampleHidden(); });
   if(document.body) obs.observe(document.body,{childList:true,subtree:true});
 }catch(e){}
 document.addEventListener("input",function(e){
@@ -718,10 +731,10 @@ document.addEventListener("input",function(e){
   var lbl=t.getAttribute("aria-label")||"";
   if(lbl.indexOf("Phần trăm còn lại của ")!==0) return;
   var wrap=t.parentElement; if(!wrap||!wrap.parentNode) return;
-  var prev=wrap.previousElementSibling;
-  if(prev&&prev.querySelector&&prev.querySelector("svg")) prev.innerHTML=bottleSVG(t.value);
+  var holder=wrap.firstElementChild;
+  if(holder&&holder.querySelector&&holder.querySelector("svg")) holder.innerHTML=bottleSVG(t.value);
 });
-setInterval(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); },3000);
+setInterval(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanSampleHidden(); },3000);
 })();
 
 </script></body>
