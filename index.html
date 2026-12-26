@@ -705,11 +705,50 @@ function ensureExpandButtons(){
     if(b.parentNode) b.parentNode.insertBefore(nb,b.nextSibling);
   }
 }
-function ensureScanSampleHidden(){
+function ensureScanQuickButton(){
   var btns=document.querySelectorAll("button");
   for(var i=0;i<btns.length;i++){
-    if((btns[i].innerText||"").indexOf("Thử quét nhanh mẫu")>=0){
-      btns[i].style.display="none";
+    var b=btns[i];
+    var txt=b.innerText||"";
+    var isSample=txt.indexOf("Thử quét nhanh mẫu")>=0;
+    var isQuick=b.getAttribute("data-qp-quick")==="1";
+    if(!isSample&&!isQuick) continue;
+    if(!isQuick){
+      b.setAttribute("data-qp-quick","1");
+      b.style.display="";
+      b.style.whiteSpace="normal";
+      b.style.height="auto";
+      b.style.minHeight="44px";
+      b.style.padding="10px 14px";
+      b.style.lineHeight="1.4";
+      b.style.textAlign="center";
+      b.textContent="⚡ Quét nhanh sản phẩm ngay";
+      b.addEventListener("click",function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        var all=document.querySelectorAll("button");
+        var modeBtn=null, chooseBtn=null;
+        for(var k=0;k<all.length;k++){
+          var at=all[k].innerText||"";
+          if(!modeBtn&&at.indexOf("Quét ảnh / Nhãn")>=0) modeBtn=all[k];
+          if(!chooseBtn&&(at.indexOf("Chọn ảnh sản phẩm")>=0||at.indexOf("Đổi ảnh sản phẩm")>=0)) chooseBtn=all[k];
+        }
+        if(modeBtn) modeBtn.click();
+        setTimeout(function(){
+          var all2=document.querySelectorAll("button");
+          var ch=null;
+          for(var m=0;m<all2.length;m++){
+            var at2=all2[m].innerText||"";
+            if(at2.indexOf("Chọn ảnh sản phẩm")>=0||at2.indexOf("Đổi ảnh sản phẩm")>=0){ ch=all2[m]; break; }
+          }
+          if(ch){ ch.click(); return; }
+          var inps=document.querySelectorAll('input[type="file"]');
+          if(inps.length) inps[inps.length-1].click();
+        },350);
+      },true);
+    } else {
+      if(isSample) b.textContent="⚡ Quét nhanh sản phẩm ngay";
+      if(getComputedStyle(b).display==="none") b.style.display="";
     }
   }
 }
@@ -718,11 +757,11 @@ ensurePrioritySection();
 ensureBottles();
 ensureCardTabs();
 ensureExpandButtons();
-ensureScanSampleHidden();
+ensureScanQuickButton();
 ensureBottles();
 var obs=null;
 try{
-  obs=new MutationObserver(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanSampleHidden(); });
+  obs=new MutationObserver(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanQuickButton(); });
   if(document.body) obs.observe(document.body,{childList:true,subtree:true});
 }catch(e){}
 document.addEventListener("input",function(e){
@@ -734,7 +773,7 @@ document.addEventListener("input",function(e){
   var holder=wrap.firstElementChild;
   if(holder&&holder.querySelector&&holder.querySelector("svg")) holder.innerHTML=bottleSVG(t.value);
 });
-setInterval(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanSampleHidden(); },3000);
+setInterval(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanQuickButton(); },3000);
 })();
 
 </script></body>
