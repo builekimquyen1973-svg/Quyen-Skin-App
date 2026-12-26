@@ -603,7 +603,10 @@ function qpCardContainers(){
     }
     if(hasCheck&&hasLuong) out.push(el);
   }
-  return out;
+  return out.filter(function(el){
+    for(var i=0;i<out.length;i++){ if(out[i]!==el&&el.contains(out[i])) return false; }
+    return true;
+  });
 }
 function qpApplyCardTab(container){
   var isStatus=(qpCardTab==="status");
