@@ -497,16 +497,23 @@ var PRIORITY_LEVELS=[
 ];
 function ensurePrioritySection(){
   if(document.getElementById("qp-priority-box")) return;
-  var heads=Array.prototype.slice.call(document.querySelectorAll("div,p,h2,h3,span"));
-  var target=null;
+  var heads=Array.prototype.slice.call(document.querySelectorAll("h2,h3,div,p,span"));
+  var target=null, bestLen=Infinity;
   for(var i=0;i<heads.length;i++){
-    if((heads[i].innerText||"").indexOf("Cơ cấu danh mục")>=0){ target=heads[i]; break; }
+    var ht=(heads[i].innerText||"");
+    if(ht.indexOf("Cơ cấu danh mục")>=0&&ht.length<bestLen){ target=heads[i]; bestLen=ht.length; }
   }
   if(!target) return;
   var container=target;
-  for(var d=0;d<4&&container.parentElement;d++){
-    container=container.parentElement;
-    if(container.tagName==="SECTION"||(container.className||"").indexOf("rounded")>=0) break;
+  for(var d=0;d<6&&container.parentElement;d++){
+    var parent=container.parentElement;
+    if(parent.tagName==="BODY"||parent.tagName==="HTML") break;
+    container=parent;
+    if(container.tagName==="SECTION") break;
+    if((container.className||"").toString().indexOf("rounded")>=0) break;
+  }
+  if((!container||!container.parentNode||container.tagName==="BODY"||container.tagName==="HTML")){
+    container=target.parentElement&&target.parentElement.parentElement?target.parentElement.parentElement:target.parentElement;
   }
   if(!container||!container.parentNode) return;
   var products=loadProducts();
