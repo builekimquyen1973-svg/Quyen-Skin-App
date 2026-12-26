@@ -471,6 +471,11 @@ function openPanel(){
     }
   });
 }
+function qpFixBottomGrid(parent){
+  if(!parent) return;
+  var cls=(parent.className||"").toString();
+  if(cls.indexOf("grid-cols-4")>=0) parent.style.gridTemplateColumns="repeat(5, minmax(0, 1fr))";
+}
 function ensureButton(){
   ensureStyle();
   var existing=document.getElementById(BTN_ID);
@@ -480,7 +485,7 @@ function ensureButton(){
       var esibs=ep.querySelectorAll("button");
       for(var ei=0;ei<esibs.length;ei++){ if((esibs[ei].innerText||"").trim()==="Setting"){ inBottom=true; break; } }
     }
-    if(inBottom) return;
+    if(inBottom){ qpFixBottomGrid(ep); return; }
     if(existing.parentNode) existing.parentNode.removeChild(existing);
   }
   var navBtns=Array.prototype.slice.call(document.querySelectorAll("button,a"));
@@ -495,7 +500,7 @@ function ensureButton(){
   btn.className=anchor.className||"";
   btn.innerHTML='<span style="font-size:19px;line-height:1" aria-hidden="true">👑</span><span>Hoàng tử</span>';
   btn.addEventListener("click",openPanel);
-  if(anchor.parentNode) anchor.parentNode.insertBefore(btn,anchor.nextSibling);
+  if(anchor.parentNode){ anchor.parentNode.insertBefore(btn,anchor.nextSibling); qpFixBottomGrid(anchor.parentNode); }
 }
 var PRIORITY_LEVELS=[
   {icon:"📌",label:"Không thể thiếu cho da em"},
