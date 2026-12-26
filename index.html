@@ -356,6 +356,25 @@ function openPanel(){
   html+='<div class="qp-sub">Anh xem món nào còn / sắp hết / đã hết, góp ý từng món và duyệt đề xuất mua giúp em nhé 💖</div></div>';
   html+='<button type="button" class="qp-close" id="qp-close-btn" aria-label="Đóng">✕</button></div>';
   html+='<div class="qp-sub" style="margin-top:10px">Ngân sách đợt này: <b>'+fmt(budget)+'</b> · Đang chờ anh duyệt: <b>'+fmt(choDuyet)+'</b> · Anh đã đồng ý: <b>'+fmt(daDongY)+'</b></div>';
+  var byMonth={}, history=[];
+  products.forEach(function(p){
+    var rec=data[String(p.id)]||{};
+    var when=rec.approvedTs||rec.ts||"";
+    if(rec.status==="approved"&&when){ var mk=when.slice(0,7); byMonth[mk]=(byMonth[mk]||0)+(Number(p.price)||0); }
+    if(rec.status==="approved"||rec.status==="rejected"){ history.push({name:p.name,price:Number(p.price)||0,status:rec.status,when:when}); }
+  });
+  var monthKeys=Object.keys(byMonth).sort().reverse();
+  if(monthKeys.length){
+    html+='<div class="qp-sec"><h3>📊 Anh đã duyệt theo tháng</h3>';
+    monthKeys.forEach(function(mk){ var parts=mk.split("-"); html+='<div class="qp-meta">Tháng '+parts[1]+'/'+parts[0]+': <b>'+fmt(byMonth[mk])+'</b></div>'; });
+    html+='</div>';
+  }
+  if(history.length){
+    history.sort(function(a,b){ return String(b.when).localeCompare(String(a.when)); });
+    html+='<div class="qp-sec"><h3>🧾 Lịch sử duyệt mua</h3>';
+    history.forEach(function(h){ var dstr=h.when?h.when.slice(0,10):""; var lbl=h.status==="approved"?"✅ Anh đã đồng ý mua":"✕ Anh từ chối"; html+='<div class="qp-meta">'+esc(dstr)+" · "+esc(h.name)+" · "+fmt(h.price)+" · "+lbl+'</div>'; });
+    html+='</div>';
+  }
   var secs=[
     ["con","🟢 Còn dùng được (≥20%)","#16a34a"],
     ["saphet","🟠 Sắp hết (<20%)","#d97706"],
@@ -422,12 +441,12 @@ function openPanel(){
     if(act==="save"){
       var val=(noteEl.value||"").trim();
       // Do editor text la goi y hay de xuat tuy nut vua bam truoc do (luu tam o thuoc tinh)
-      if(card.getAttribute("data-mode")==="propose"){ d[pid].proposeNote=val; if(val&&!d[pid].status) d[pid].status="pending"; }
+      if(card.getAttribute("data-mode")==="propose"){ d[pid].proposeNote=val; if(val&&!d[pid].status){ d[pid].status="pending"; d[pid].ts=new Date().toISOString(); } }
       else { d[pid].comment=val; }
       savePanelData(d); openPanel(); return;
     }
-    if(act==="approve"){ d[pid].status="approved"; savePanelData(d); openPanel(); return; }
-    if(act==="reject"){ d[pid].status="rejected"; savePanelData(d); openPanel(); return; }
+    if(act==="approve"){ d[pid].status="approved"; d[pid].approvedTs=new Date().toISOString(); if(!d[pid].ts) d[pid].ts=d[pid].approvedTs; savePanelData(d); openPanel(); return; }
+    if(act==="reject"){ d[pid].status="rejected"; d[pid].approvedTs=new Date().toISOString(); savePanelData(d); openPanel(); return; }
   });
   // Dat mode khi bam Gop y / De xuat (bat su kien rieng de biet luc Luu)
   box.addEventListener("click",function(e){
