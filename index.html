@@ -586,12 +586,113 @@ window.__qpOcr=function(img){
     return attempt("vie+eng").catch(function(){ return attempt("eng"); }).then(function(res){ return (res&&res.data&&res.data.text)||""; });
   });
 };
+var qpCardTab="status";
+function qpCardContainers(){
+  var out=[];
+  var divs=document.querySelectorAll("div");
+  for(var i=0;i<divs.length;i++){
+    var el=divs[i];
+    var txt=el.innerText||"";
+    if(txt.indexOf("CHECK THÔNG TIN (Phản hồi của anh Triệu)")<0) continue;
+    if(txt.indexOf("Lượng còn lại (ước chừng)")<0) continue;
+    var hasCheck=false,hasLuong=false;
+    for(var j=0;j<el.children.length;j++){
+      var ct=el.children[j].innerText||"";
+      if(ct.indexOf("CHECK THÔNG TIN")>=0) hasCheck=true;
+      if(ct.indexOf("Lượng còn lại (ước chừng)")>=0) hasLuong=true;
+    }
+    if(hasCheck&&hasLuong) out.push(el);
+  }
+  return out;
+}
+function qpApplyCardTab(container){
+  var isStatus=(qpCardTab==="status");
+  var btns=container.querySelectorAll("[data-qp-tabbtn]");
+  for(var i=0;i<btns.length;i++){
+    var active=(btns[i].getAttribute("data-qp-tabbtn")==="status")===isStatus;
+    btns[i].style.background=active?"linear-gradient(135deg,#9d174d 0%,#db3b75 100%)":"#fff";
+    btns[i].style.color=active?"#fff":"#695E72";
+  }
+  var blocks=[];
+  for(var j=0;j<container.children.length;j++){
+    var c=container.children[j];
+    if(c.getAttribute&&c.getAttribute("data-qp-toolbar")) continue;
+    blocks.push(c);
+  }
+  if(blocks.length>=6){
+    blocks[0].style.display=isStatus?"":"none";
+    var b1=blocks[1];
+    if(b1&&b1.children.length>=2){
+      b1.children[0].style.display=isStatus?"":"none";
+      b1.children[1].style.display=isStatus?"none":"";
+    }
+    blocks[2].style.display=isStatus?"none":"";
+  }
+}
+function ensureCardTabs(){
+  var containers=qpCardContainers();
+  for(var i=0;i<containers.length;i++){
+    var container=containers[i];
+    var bar=null;
+    for(var j=0;j<container.children.length;j++){
+      if(container.children[j].getAttribute&&container.children[j].getAttribute("data-qp-toolbar")){ bar=container.children[j]; break; }
+    }
+    if(!bar){
+      bar=document.createElement("div");
+      bar.setAttribute("data-qp-toolbar","1");
+      bar.style.cssText="display:flex;gap:8px";
+      var b1=document.createElement("button");
+      b1.type="button"; b1.setAttribute("data-qp-tabbtn","status"); b1.textContent="📦 Trạng thái";
+      b1.style.cssText="flex:1;height:38px;border-radius:12px;border:1px solid #f5dce6;font-size:13px;font-weight:800;cursor:pointer;font-family:Inter,system-ui,sans-serif";
+      b1.addEventListener("click",(function(c){ return function(){ qpCardTab="status"; qpApplyCardTab(c); }; })(container));
+      var b2=document.createElement("button");
+      b2.type="button"; b2.setAttribute("data-qp-tabbtn","phanhoi"); b2.textContent="💌 Phản hồi";
+      b2.style.cssText="flex:1;height:38px;border-radius:12px;border:1px solid #f5dce6;font-size:13px;font-weight:800;cursor:pointer;font-family:Inter,system-ui,sans-serif";
+      b2.addEventListener("click",(function(c){ return function(){ qpCardTab="phanhoi"; qpApplyCardTab(c); }; })(container));
+      bar.appendChild(b1); bar.appendChild(b2);
+      container.insertBefore(bar,container.firstChild);
+    }
+    qpApplyCardTab(container);
+  }
+}
+function ensureExpandButtons(){
+  var btns=document.querySelectorAll("button");
+  for(var i=0;i<btns.length;i++){
+    var b=btns[i];
+    if((b.innerText||"").trim()!=="Rà soát lại thông tin") continue;
+    var card=b;
+    var found=null;
+    for(var d=0;d<10&&card;d++){
+      card=card.parentElement;
+      if(card&&(card.innerText||"").indexOf("Chỉnh nhanh")>=0){ found=card; break; }
+    }
+    if(!found||found.getAttribute("data-qp-expand")) continue;
+    if((found.innerText||"").indexOf("Thu gọn")>=0) continue;
+    found.setAttribute("data-qp-expand","1");
+    var nb=document.createElement("button");
+    nb.type="button";
+    nb.className=b.className||"";
+    nb.textContent="Mở rộng ▾";
+    (function(target){
+      nb.addEventListener("click",function(){
+        var inner=target.querySelectorAll("button");
+        for(var k=0;k<inner.length;k++){
+          if((inner[k].className||"").toString().indexOf("group/title")>=0){ inner[k].click(); return; }
+        }
+      });
+    })(found);
+    if(b.parentNode) b.parentNode.insertBefore(nb,b.nextSibling);
+  }
+}
 ensureButton();
 ensurePrioritySection();
 ensureBottles();
+ensureCardTabs();
+ensureExpandButtons();
+ensureBottles();
 var obs=null;
 try{
-  obs=new MutationObserver(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); });
+  obs=new MutationObserver(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); });
   if(document.body) obs.observe(document.body,{childList:true,subtree:true});
 }catch(e){}
 document.addEventListener("input",function(e){
@@ -603,7 +704,7 @@ document.addEventListener("input",function(e){
   var prev=wrap.previousElementSibling;
   if(prev&&prev.querySelector&&prev.querySelector("svg")) prev.innerHTML=bottleSVG(t.value);
 });
-setInterval(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); },3000);
+setInterval(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); },3000);
 })();
 
 </script></body>
