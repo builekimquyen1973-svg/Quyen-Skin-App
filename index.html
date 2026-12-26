@@ -305,7 +305,7 @@ function statusOf(d,p){
   return rec.status||"";
 }
 var CSS=[
-"#"+BTN_ID+"{margin-left:8px}",
+"#"+BTN_ID+"{margin-left:0}",
 "#"+PANEL_ID+"{position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto}",
 "#"+PANEL_ID+" .qp-box{background:#fff;border-radius:16px;max-width:860px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#0f172a}",
 "#"+PANEL_ID+" .qp-head{display:flex;justify-content:space-between;align-items:center;gap:12px}",
@@ -472,19 +472,28 @@ function openPanel(){
   });
 }
 function ensureButton(){
-  if(document.getElementById(BTN_ID)) return;
   ensureStyle();
+  var existing=document.getElementById(BTN_ID);
+  if(existing){
+    var ep=existing.parentElement, inBottom=false;
+    if(ep){
+      var esibs=ep.querySelectorAll("button");
+      for(var ei=0;ei<esibs.length;ei++){ if((esibs[ei].innerText||"").trim()==="Setting"){ inBottom=true; break; } }
+    }
+    if(inBottom) return;
+    if(existing.parentNode) existing.parentNode.removeChild(existing);
+  }
   var navBtns=Array.prototype.slice.call(document.querySelectorAll("button,a"));
   var anchor=null;
   for(var i=0;i<navBtns.length;i++){
     var t=(navBtns[i].innerText||"").trim();
-    if(t==="Khám da"){ anchor=navBtns[i]; break; }
+    if(t==="Setting"){ anchor=navBtns[i]; break; }
   }
   if(!anchor) return;
   var btn=document.createElement("button");
   btn.type="button"; btn.id=BTN_ID;
   btn.className=anchor.className||"";
-  btn.textContent="👑 Hoàng tử";
+  btn.innerHTML='<span style="font-size:19px;line-height:1" aria-hidden="true">👑</span><span>Hoàng tử</span>';
   btn.addEventListener("click",openPanel);
   if(anchor.parentNode) anchor.parentNode.insertBefore(btn,anchor.nextSibling);
 }
