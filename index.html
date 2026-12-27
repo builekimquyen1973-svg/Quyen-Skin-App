@@ -762,6 +762,19 @@ function ensureScanQuickButton(){
     }
   }
 }
+function qpBuoiGroupHasBoth(btn){
+  var node=btn;
+  for(var d=0;d<5&&node;d++){
+    node=node.parentElement;
+    if(!node||!node.querySelectorAll) continue;
+    var sibs=node.querySelectorAll("button");
+    for(var i=0;i<sibs.length;i++){
+      if(sibs[i].getAttribute("aria-pressed")==="true"&&(sibs[i].innerText||"").indexOf("Cả 2")>=0) return true;
+    }
+    if((node.innerText||"").indexOf("Cả 2")>=0&&(node.innerText||"").indexOf("Sáng")>=0) return false;
+  }
+  return false;
+}
 function ensureTodoPurple(){
   var btns=document.querySelectorAll("button");
   for(var i=0;i<btns.length;i++){
@@ -770,7 +783,7 @@ function ensureTodoPurple(){
     if(txt.indexOf("Tối")<0||txt.indexOf("Buổi")>=0||txt.indexOf("(")>=0) continue;
     if(txt.length>14) continue;
     var pressed=b.getAttribute("aria-pressed");
-    if(pressed==="true"){
+    if(pressed==="true"&&!qpBuoiGroupHasBoth(b)){
       b.style.backgroundImage="linear-gradient(135deg, #4C1D95 0%, #6D28D9 100%)";
       b.style.backgroundColor="#4C1D95";
       b.style.color="#ffffff";
