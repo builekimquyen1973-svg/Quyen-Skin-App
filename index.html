@@ -762,16 +762,40 @@ function ensureScanQuickButton(){
     }
   }
 }
+function ensureTodoPurple(){
+  var btns=document.querySelectorAll("button");
+  for(var i=0;i<btns.length;i++){
+    var b=btns[i];
+    var txt=(b.innerText||"").trim();
+    if(txt.indexOf("Tối")<0||txt.indexOf("Buổi")>=0||txt.indexOf("(")>=0) continue;
+    if(txt.length>14) continue;
+    var pressed=b.getAttribute("aria-pressed");
+    if(pressed==="true"){
+      b.style.backgroundImage="linear-gradient(135deg, #4C1D95 0%, #6D28D9 100%)";
+      b.style.backgroundColor="#4C1D95";
+      b.style.color="#ffffff";
+      b.style.borderColor="#4C1D95";
+      b.setAttribute("data-qp-todo","1");
+    } else if(b.getAttribute("data-qp-todo")==="1"){
+      b.style.backgroundImage="";
+      b.style.backgroundColor="";
+      b.style.color="";
+      b.style.borderColor="";
+      b.removeAttribute("data-qp-todo");
+    }
+  }
+}
 ensureButton();
 ensurePrioritySection();
 ensureBottles();
 ensureCardTabs();
 ensureExpandButtons();
 ensureScanQuickButton();
+ensureTodoPurple();
 ensureBottles();
 var obs=null;
 try{
-  obs=new MutationObserver(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanQuickButton(); });
+  obs=new MutationObserver(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanQuickButton(); ensureTodoPurple(); });
   if(document.body) obs.observe(document.body,{childList:true,subtree:true});
 }catch(e){}
 document.addEventListener("input",function(e){
@@ -782,7 +806,7 @@ document.addEventListener("input",function(e){
   var card=qpFindCardOf(t);
   if(card) qpSetBoxBottle(card,t.value);
 });
-setInterval(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanQuickButton(); },3000);
+setInterval(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanQuickButton(); ensureTodoPurple(); },3000);
 })();
 
 </script></body>
