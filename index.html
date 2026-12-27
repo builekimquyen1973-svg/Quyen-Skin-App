@@ -830,6 +830,70 @@ function ensureBuoiCapsule(){
     for(var m=0;m<direct.length;m++){ direct[m].style.flex="1 1 0"; }
   }
 }
+function qpFindSaveOriginal(card){
+  var btns=card.querySelectorAll("button");
+  for(var i=0;i<btns.length;i++){
+    var t=(btns[i].innerText||"").trim();
+    if(t==="💾 Lưu"||t==="✓ Đã lưu") return btns[i];
+  }
+  return null;
+}
+function qpSyncSaveProxy(proxy,orig){
+  if(!orig) return;
+  proxy.textContent=orig.innerText;
+  proxy.className=orig.className;
+  proxy.disabled=orig.disabled;
+  proxy.style.cssText=orig.style.cssText;
+  proxy.setAttribute("data-qp-saveproxy","1");
+}
+function ensureSaveButtonMoved(){
+  var all=document.querySelectorAll("div");
+  for(var i=0;i<all.length;i++){
+    var el=all[i];
+    var txt=el.innerText||"";
+    if(txt.indexOf("Xem thành phần & chi tiết")<0) continue;
+    if(txt.indexOf("Sửa")<0) continue;
+    if(txt.length>700) continue;
+    var card=el;
+    for(var d=0;d<8&&card;d++){
+      card=card.parentElement;
+      if(card&&qpFindSaveOriginal(card)) break;
+    }
+    if(!card) continue;
+    if(card.getAttribute("data-qp-savemoved")==="1"){
+      var existingProxy=card.querySelector('[data-qp-saveproxy="1"]');
+      var orig0=qpFindSaveOriginal(card);
+      if(existingProxy&&orig0) qpSyncSaveProxy(existingProxy,orig0);
+      continue;
+    }
+    var suaBtn=null;
+    var cbtns=el.querySelectorAll("button");
+    for(var j=0;j<cbtns.length;j++){
+      if((cbtns[j].innerText||"").indexOf("Sửa")>=0){ suaBtn=cbtns[j]; break; }
+    }
+    if(!suaBtn||!suaBtn.parentNode) continue;
+    var orig=qpFindSaveOriginal(card);
+    if(!orig) continue;
+    card.setAttribute("data-qp-savemoved","1");
+    var proxy=document.createElement("button");
+    proxy.type="button";
+    proxy.setAttribute("data-qp-saveproxy","1");
+    (function(o){
+      proxy.addEventListener("click",function(){ if(o&&!o.disabled) o.click(); });
+    })(orig);
+    suaBtn.parentNode.insertBefore(proxy,suaBtn);
+    qpSyncSaveProxy(proxy,orig);
+    orig.style.display="none";
+    orig.setAttribute("data-qp-hiddenorig","1");
+  }
+  var movedCards=document.querySelectorAll('[data-qp-savemoved="1"]');
+  for(var m=0;m<movedCards.length;m++){
+    var o2=qpFindSaveOriginal(movedCards[m]);
+    if(o2) o2.style.display="none";
+    var pr=movedCards[m].querySelector('[data-qp-saveproxy="1"]');
+    if(pr&&o2) qpSyncSaveProxy(pr,o2);
+  }
+}
 ensureButton();
 ensurePrioritySection();
 ensureBottles();
@@ -838,10 +902,11 @@ ensureExpandButtons();
 ensureScanQuickButton();
 ensureTodoPurple();
 ensureBuoiCapsule();
+ensureSaveButtonMoved();
 ensureBottles();
 var obs=null;
 try{
-  obs=new MutationObserver(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanQuickButton(); ensureTodoPurple(); ensureBuoiCapsule(); });
+  obs=new MutationObserver(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanQuickButton(); ensureTodoPurple(); ensureBuoiCapsule(); ensureSaveButtonMoved(); });
   if(document.body) obs.observe(document.body,{childList:true,subtree:true});
 }catch(e){}
 document.addEventListener("input",function(e){
@@ -852,7 +917,7 @@ document.addEventListener("input",function(e){
   var card=qpFindCardOf(t);
   if(card) qpSetBoxBottle(card,t.value);
 });
-setInterval(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanQuickButton(); ensureTodoPurple(); ensureBuoiCapsule(); },3000);
+setInterval(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanQuickButton(); ensureTodoPurple(); ensureBuoiCapsule(); ensureSaveButtonMoved(); },3000);
 })();
 
 </script></body>
