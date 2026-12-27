@@ -798,6 +798,38 @@ function ensureTodoPurple(){
     }
   }
 }
+function ensureBuoiCapsule(){
+  var btns=document.querySelectorAll("button");
+  var groups=[];
+  for(var i=0;i<btns.length;i++){
+    var t=(btns[i].innerText||"").trim();
+    if(t==="Sáng"||t==="Tối"||t==="Cả 2"||t==="Sáng ✓"||t==="Tối ✓"){
+      var p=btns[i].parentElement;
+      if(p&&groups.indexOf(p)<0) groups.push(p);
+    }
+  }
+  for(var g=0;g<groups.length;g++){
+    var parent=groups[g];
+    var direct=[];
+    for(var c=0;c<parent.children.length;c++){ if(parent.children[c].tagName==="BUTTON") direct.push(parent.children[c]); }
+    var hasSang=false,hasToi=false,hasCa2=false;
+    for(var k=0;k<direct.length;k++){
+      var dt=(direct[k].innerText||"").trim();
+      if(dt.indexOf("Sáng")>=0) hasSang=true;
+      if(dt.indexOf("Tối")>=0) hasToi=true;
+      if(dt.indexOf("Cả 2")>=0) hasCa2=true;
+    }
+    if(!(hasSang&&hasToi&&hasCa2)) continue;
+    parent.style.display="inline-flex";
+    parent.style.flexWrap="nowrap";
+    parent.style.background="#FFF3F8";
+    parent.style.border="1px solid #F3CDE0";
+    parent.style.borderRadius="9999px";
+    parent.style.padding="3px";
+    parent.style.gap="3px";
+    for(var m=0;m<direct.length;m++){ direct[m].style.flex="1 1 0"; }
+  }
+}
 ensureButton();
 ensurePrioritySection();
 ensureBottles();
@@ -805,10 +837,11 @@ ensureCardTabs();
 ensureExpandButtons();
 ensureScanQuickButton();
 ensureTodoPurple();
+ensureBuoiCapsule();
 ensureBottles();
 var obs=null;
 try{
-  obs=new MutationObserver(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanQuickButton(); ensureTodoPurple(); });
+  obs=new MutationObserver(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanQuickButton(); ensureTodoPurple(); ensureBuoiCapsule(); });
   if(document.body) obs.observe(document.body,{childList:true,subtree:true});
 }catch(e){}
 document.addEventListener("input",function(e){
@@ -819,7 +852,7 @@ document.addEventListener("input",function(e){
   var card=qpFindCardOf(t);
   if(card) qpSetBoxBottle(card,t.value);
 });
-setInterval(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanQuickButton(); ensureTodoPurple(); },3000);
+setInterval(function(){ ensureButton(); ensurePrioritySection(); ensureBottles(); ensureCardTabs(); ensureExpandButtons(); ensureScanQuickButton(); ensureTodoPurple(); ensureBuoiCapsule(); },3000);
 })();
 
 </script></body>
